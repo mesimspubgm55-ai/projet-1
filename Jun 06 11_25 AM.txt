@@ -1,0 +1,187 @@
+# 1 - Fayli oxu, amma fayl yoxdursa mesaj ver
+
+# def read_file():
+#     filename = "demo.txt"
+#     try: 
+#         file = open(filename, "r", encoding="utf-8")
+#         print(file.read())
+#     except FileNotFoundError:
+#         print("File not found!")
+    
+# read_file()
+
+# 2 - Log fayılı oxu və səhv sətrləri çıxar 
+
+# def find_log_errors():
+#     filename = "demo.txt"
+#     try: 
+#         with open(filename,"r", encoding="utf-8") as file:
+#             for setir in file:
+#                 if "ERROR" in setir:
+#                     print(setir)
+#     except FileNotFoundError:
+#         print("File not found!")
+  
+# find_log_errors()
+
+# 3 - File ı oxu icazə yoxdursa PermissionError
+
+# def write_file_permission():
+#     filename = "demo.txt"
+#     try: 
+#         file = open(filename, "w")
+#         file.write("Omer Eliyev\n")
+#         file.write("Omer Qedirli\n")
+#     except PermissionError:
+#         print("You have not permission to write this file!")
+    
+# write_file_permission()
+
+# 4 - CSV faylından rəqəmləri topla və cəmini qaytar
+
+# def sum_numbers_from_csv():
+#     filename = "numbers.csv"
+#     sum = 0
+#     try:
+#         with open(filename, "r") as file:
+#             for setir in file:
+#                 sum += float(setir)
+#         print(f"Sum: {sum}")
+#     except FileNotFoundError:
+#         print("File not found!")
+
+# sum_numbers_from_csv()
+
+# 5 - File ın içindən boş sətirləri sil
+
+# def remove_empty_spaces():
+#     filename = "demo.txt"
+#     lines = []
+#     try:
+#         with open(filename, "r") as file:
+#             for setir in file:
+#                 if setir.strip() != "":
+#                     lines.append(setir)
+        
+#         with open(filename, "w") as file:
+#             # Way 1
+#             file.write("".join(lines))
+
+#             # Way 2
+#             # for line in lines:
+#             #     file.write(line)
+
+#     except FileNotFoundError:
+#         print("File not found!")
+
+# remove_empty_spaces()
+
+# 6 - User input ilə fayl adına uyğun tap
+
+# def file_name_input():
+#     filename = input("Enter filename: ")
+#     try:
+#         file = open(filename, "r", encoding="utf-8")
+#         print(f"---- {filename} ----")
+#         print(file.read())
+#     except FileNotFoundError:
+#         print(f"{filename} not found! Default file opening...")
+#         try:
+#             file = open("default.txt", "r", encoding="utf-8")
+#             print(file.read())
+#         except FileNotFoundError:
+#             print(f"Default file not found!")
+
+# file_name_input()
+
+# 7 - Read json file
+
+# import json
+
+# def read_json_file():
+#     try:
+#         with open("demo.json", "r") as file:
+#             data = json.load(file)
+#             print(data)
+#     except FileNotFoundError:
+#             print(f"File not found!")
+#     except json.JSONDecodeError:
+#             print(f"File corrupted!")
+
+# read_json_file()
+
+# 8 - Bir neçə fayılı eyni anda oxu
+
+# files = ["demo.txt", "default.txt", "olmayanfile.txt"]
+
+# def open_multi_files(files):
+#     for filename in files:
+#         try:
+#             file = open(filename, "r", encoding="utf-8")
+#             print(f"---- {filename} ----")
+#             print(file.read())
+#         except FileNotFoundError:
+#             print(f"{filename} file not found!")
+
+# open_multi_files(files)
+
+# 9 - File içində müəyyən söz axtar
+
+# def find_word_from_file():
+#     word = input("Enter word for find: ")
+#     isFind = False
+
+#     try:
+#         with open("demo.txt", "r", encoding="utf-8") as file:
+#             for setir in file:
+#                 if setir.count(word) > 0:
+#                     isFind = True
+#         if isFind:
+#             print(f"Word - {word} - found!")
+#         else:
+#             print(f"Word - {word} - not found!")
+
+#     except FileNotFoundError:
+#         print("File not found!")
+
+# find_word_from_file()
+
+# 10 - File copy system (5 ci tapşırıqdakı məntiqlə eyni olacaq.)
+
+
+###################################################
+
+
+# Əsas Tələblər və Funksionallıq:
+
+#     Menyu Sistemi:
+
+#     Proqram işə düşəndə istifadəçiyə aşağıdakı 4 seçimdən ibarət menyu təqdim edilməlidir:
+
+#         1. New Game (Yeni oyun)
+
+#         2. Leaderboard (Liderlər lövhəsi)
+
+#         3. History (Oyun tarixçəsi)
+
+#         4. Exit (Çıxış)
+
+#     Oyun Prosesi (New Game):
+
+#         Oyunçudan ad və soyadını daxil etməsi istənilir.
+
+#         Ümumi sual bazasından təsadüfi (random) olaraq seçilmiş 10 sual ardıcıl olaraq ekrana çıxarılır.
+
+#         İstifadəçi hər sual üçün variantlardan birini (məsələn: A, B, C, D) seçir.
+
+#         Hər düzgün cavab istifadəçinin xalını (score) artırır.
+
+#     Fayllarla İş (Məlumatların saxlanması):
+
+#         Leaderboard (leaderboard.txt): Oyun bitdikdə oyunçunun adı və topladığı xal bu fayla yazılmalıdır. Liderlər lövhəsinə baxdıqda xallar yuxarıdan aşağıya (və ya sadəcə siyahı şəklində) göstərilməlidir.
+
+#         History (history.txt): Oynanılan hər oyunun detalları (İstifadəçinin adı, oyunun tarixi/saatı və toplanan yekun xal) tarixçə kimi bu faylda qeyd edilməlidir.
+
+#    Bonus Tapşırıq:
+
+#     Oyuna hər dəfə başladıqda həm sualların gəlmə ardıcıllığı, həm də hər sualın daxilindəki variantların yeri təsadüfi (random) olaraq dəyişməlidir.
